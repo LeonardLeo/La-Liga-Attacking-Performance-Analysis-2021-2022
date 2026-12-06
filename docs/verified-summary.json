@@ -1,0 +1,70 @@
+{
+  "audit": {
+    "rows": 19,
+    "columns": 56,
+    "expected_clubs": 20,
+    "missing_clubs": [
+      "Athletic Bilbao"
+    ],
+    "unexpected_clubs": [],
+    "matches_per_club": [
+      38
+    ],
+    "wins": 255,
+    "losses": 258,
+    "goals_for": 908,
+    "goals_against": 915,
+    "gp90_disagreement_clubs": [
+      "Atlético Madrid",
+      "Sevilla",
+      "Betis",
+      "Villarreal",
+      "Valencia",
+      "Rayo Vallecano",
+      "Elche",
+      "Espanyol",
+      "Getafe",
+      "Mallorca",
+      "Granada",
+      "Alavés"
+    ],
+    "max_xgd_rounding_difference": 0.1,
+    "interpretation": "Partial season table. Exported ranks are not verified league positions. GP90 and shots per have uncertain definitions."
+  },
+  "leaders": {
+    "goals": {
+      "club": "Real Madrid",
+      "value": 80
+    },
+    "expected_goals": {
+      "club": "Real Madrid",
+      "value": 74.4
+    },
+    "best_goals_minus_xg": {
+      "club": "Atlético Madrid",
+      "value": 12.2
+    },
+    "lowest_goals_minus_xg": {
+      "club": "Real Sociedad",
+      "value": -13.8
+    },
+    "fewest_goals_against": {
+      "club": "Sevilla",
+      "value": 30
+    },
+    "lowest_goals_against_minus_xga": {
+      "club": "Real Madrid",
+      "value": -16.1
+    }
+  },
+  "points_correlations": {
+    "xG": 0.7475,
+    "xGA": -0.6613,
+    "expected_goal_difference": 0.8757,
+    "poss": 0.8332,
+    "pass completion": 0.8395,
+    "GF": 0.8604,
+    "GA": -0.8075
+  },
+  "interpretation": "19-club subset of 2021-2022. No missing club imputation, no league-wide totals, no causal or future-performance claim."
+}
