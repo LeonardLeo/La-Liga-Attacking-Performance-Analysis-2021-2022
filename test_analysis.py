@@ -1,3 +1,5 @@
+from statistics import correlation
+
 import pytest
 
 from data_audit import SOURCE, load_data, audit
@@ -47,6 +49,7 @@ def test_full_pipeline(tmp_path):
     charts(teams,tmp_path)
     assert summary["leaders"]["goals"]["club"]=="Real Madrid"
     assert summary["leaders"]["lowest_goals_minus_xg"]["club"]=="Real Sociedad"
-    assert summary["points_correlations"]["expected_goal_difference"]==pytest.approx(.8760,abs=.0002)
+    expected = correlation(df.Pts.tolist(), (df.xG-df.xGA).tolist())
+    assert summary["points_correlations"]["expected_goal_difference"]==pytest.approx(expected,abs=.00005)
     for name in ["summary.json","team_comparison.csv","correlations.csv","attacking_output.png","expected_goals_residuals.png","points_and_chance_quality.png"]:
         assert (tmp_path/name).stat().st_size>0
