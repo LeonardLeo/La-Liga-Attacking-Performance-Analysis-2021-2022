@@ -2,19 +2,19 @@
 
 Scoring more goals is obviously important in football, but it does not tell the whole story of how a team attacks. Two sides can create chances of similar quality and finish the season with very different goal totals. Likewise, a team can concede fewer goals than its defensive numbers might suggest.
 
-This project looks at those differences across the clubs represented in a historical La Liga season table. It began as an interactive report in Power BI. The underlying model table is now available as a CSV, alongside a Python analysis that allows the calculations to be examined and repeated without opening the report.
+This project explores those differences using club-level statistics from the 2021–2022 La Liga season. Power BI provides an interactive view of team performance, while the Python analysis makes it possible to examine the underlying calculations and reproduce the results.
 
 The focus is on comparing actual goals with expected goals, understanding the relationship between chance quality and league points, and looking at other aspects of performance such as possession and passing. It is a season-level analysis, rather than a match-by-match or player-level study.
 
-![Actual and expected goals for the 19 clubs in the recovered export](docs/attacking-overview.svg)
+![Actual and expected goals for the 19 clubs in the dataset](docs/attacking-overview.svg)
 
 ## Understanding the source
 
-The [recovered data](data/laliga_2021_2022_powerbi_export_19_teams.csv) contains 19 team records with 56 columns. Each record describes a club's 38 league matches during the 2021–2022 season.
+The [season dataset](data/laliga_2021_2022_powerbi_export_19_teams.csv) contains 19 team records with 56 columns. Each record describes a club's 38 league matches during the 2021–2022 season.
 
-The table does not contain Athletic Bilbao, so it is not a complete league table. The original calculated positions place Valencia eighth and number the clubs after it one position higher than in the full league. These fields are retained as part of the original export, but the Python analysis does not present them as official finishing positions. It calculates separate comparison ranks within the 19 supplied clubs.
+The table does not contain Athletic Bilbao, so it is not a complete league table. The original calculated positions place Valencia eighth and number the clubs after it one position higher than in the full league. The Python analysis treats these fields as source values rather than official finishing positions. It calculates separate comparison ranks within the 19 supplied clubs.
 
-The original upstream data provider and definitions for some of the advanced columns have not been confirmed. It would be inappropriate to fill in the missing club by copying values from an unrelated source, particularly because expected goals models may differ between data providers.
+The upstream data provider and definitions of some advanced statistics are not documented. Comparisons are restricted to the 19 available clubs because expected goals estimates can differ between providers.
 
 ### The main fields
 
@@ -34,17 +34,17 @@ The original upstream data provider and definitions for some of the advanced col
 
 Expected goals, commonly abbreviated to xG, assigns a value to a scoring opportunity based on how likely it is to result in a goal. Adding those estimates gives an idea of the quality and volume of the chances a team created. Expected goals against, or xGA, describes the chances that the opposing teams created.
 
-Different providers may use different models to calculate those numbers. This project uses the expected goal estimates already present in the recovered table rather than attempting to train a new model without shot-level data.
+Different providers may use different models to calculate those numbers. This project uses the expected goal estimates provided in the dataset rather than attempting to train a new model without shot-level data.
 
 ## Checking the data before comparing teams
 
-The first Python script verifies the exact bytes of the recovered source using its SHA-256 fingerprint. It then checks for duplicate clubs, missing required fields and invalid numerical values.
+The first Python script verifies the integrity of the source dataset using its SHA-256 fingerprint. It then checks for duplicate clubs, missing required fields and invalid numerical values.
 
 The season totals must also reconcile. For example, wins, draws and losses should add up to the number of matches played. Points should equal three times the number of wins plus the number of draws, and goal difference should equal goals scored minus goals conceded.
 
 All 19 supplied records pass these checks.
 
-However, the missing team means the totals across the dataset do not balance as they would in a complete league. The supplied clubs have 255 wins and 258 losses, and their combined goals for and against are 908 and 915 respectively. These are counts across the recovered subset, not whole-league totals.
+However, the missing team means the totals across the dataset do not balance as they would in a complete league. The supplied clubs have 255 wins and 258 losses, and their combined goals for and against are 908 and 915 respectively. These are counts across the 19-club subset, not whole-league totals.
 
 The audit also found that 12 clubs have a recorded GP90 value that differs from goals scored divided by matches played beyond ordinary two-decimal rounding. The definition of that original field is not established. The project therefore calculates a new field called goals per match directly from GF and MP. It does not overwrite GP90 or guess what its original calculation was.
 
@@ -96,11 +96,11 @@ Among the comparisons shown, recomputed expected goal difference has the stronge
 
 This is a descriptive result from 19 clubs in one season. It does not establish that increasing possession or pass completion will cause an improvement in results. The measures are related to one another, and league points and goals are already part of the same season's match outcomes. This is why the project does not present a correlation analysis as a predictive model.
 
-## Opening the Power BI report
+## Exploring the Power BI report
 
-The [original report](LaLiga_2021-2022_Analysis.pbix) is available for download and can be opened using Power BI Desktop. It is retained alongside the recovered source and the Python workflow.
+The [Power BI report](LaLiga_2021-2022_Analysis.pbix) can be downloaded and opened in Power BI Desktop.
 
-The Python analysis does not alter the original report, its DAX calculations or its visuals. The report has not been reopened or retested in Power BI Desktop during this work. In particular, its existing league rankings should be interpreted with care because of the missing team.
+The Python analysis provides independently reproducible calculations and charts. Its automated tests cover the Python workflow rather than the Power BI report. Rankings in the report should be interpreted within the available 19-club dataset.
 
 ## Running the analysis
 
@@ -131,24 +131,24 @@ The last command loads the verified CSV, calculates the new team comparison metr
 | expected_goals_residuals.png | Attacking and defensive differences |
 | points_and_chance_quality.png | Expected goal difference, points and possession |
 
-All five regression tests and the full original-export Python analysis passed in [this GitHub Actions run](https://github.com/LeonardLeo/LaLiga-2021-2022-Analysis/actions/runs/47646628052). The generated charts and tables are available in its artifact while GitHub retains it.
+All five regression tests and the complete Python analysis passed in [this GitHub Actions run](https://github.com/LeonardLeo/LaLiga-2021-2022-Analysis/actions/runs/47646628052). The generated charts and tables are available in its artifact while GitHub retains it.
 
 ## Repository structure
 
 ```text
-data/                        Recovered 19-team Power BI table
+data/                        Season statistics for 19 clubs
 data_audit.py                Source checks and data-quality report
 analysis.py                  Derived metrics and descriptive comparisons
 visualise.py                 Reproducible charts
 test_analysis.py             Regression and full-data tests
 docs/                        Verified overview and results
-LaLiga_2021-2022_Analysis.pbix Original report
+LaLiga_2021-2022_Analysis.pbix Power BI report
 ```
 
 The structure keeps the data checks separate from the analysis, so it is possible to understand how each calculation was produced and which original fields were used.
 
 ## Where the project can go next
 
-The most useful next step would be to recover Athletic Bilbao's original row from the same data provider. That would allow the full set of 20 clubs to be compared without mixing expected goal estimates from different sources. Match-level or shot-level data would also allow a more detailed study of how performance changes over time, home and away differences, and whether scoring above expected goals persists across seasons.
+Extending the analysis to all 20 clubs would require comparable statistics for Athletic Bilbao from the same data provider. Match-level or shot-level data would also allow a more detailed study of how performance changes over time, home and away differences, and whether scoring above expected goals persists across seasons.
 
 For the current project, the aim is to make the supplied season data understandable, preserve its limitations, and show how a simple set of football performance measures can provide a more informative comparison than goals or league position alone.
