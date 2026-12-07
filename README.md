@@ -2,7 +2,7 @@
 
 I wanted to compare how many goals La Liga teams scored with the quality of the chances they created. Real Sociedad, for instance, recorded more expected goals than Atlético Madrid but finished the season with 25 fewer goals.
 
-I built the original report in Power BI and used Python to examine the season totals, compare actual goals with expected goals, and look at how those figures relate to league points.
+I built the report in Power BI and used Python to examine the season totals, compare actual goals with expected goals, and look at how those figures relate to league points.
 
 ![Actual goals, expected goals and finishing differences](docs/chance-quality.svg)
 
@@ -50,9 +50,9 @@ The source does not identify the xG provider. There are no shot-level or match-l
 
 Open the [Power BI report](LaLiga_2021-2022_Analysis.pbix) in Power BI Desktop. It has a league overview and a team analysis page, where individual clubs can be compared using their season statistics.
 
-![Original Power BI team analysis page for Rayo Vallecano](Images/Screenshot%202025-01-27%20181232.png)
+![Power BI team analysis page for Rayo Vallecano](Images/Screenshot%202025-01-27%20181232.png)
 
-The original report displays the source's per-match fields and ranks. For numerical comparisons, use the recalculated measures in the Python analysis above.
+The Power BI report displays the source's per-match fields and ranks. For numerical comparisons, use the recalculated measures in the Python analysis above.
 
 The Python scripts produce the season comparison shown above, the attacking and defensive residuals, and a comparison of expected goal difference and points.
 
