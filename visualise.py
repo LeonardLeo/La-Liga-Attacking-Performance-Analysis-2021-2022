@@ -63,3 +63,4 @@ if __name__=="__main__":
     args=parser.parse_args()
     teams,_=analyse(load_data(args.input),args.output)
     charts(teams,args.output)
+    portfolio_overview(teams,args.output)
