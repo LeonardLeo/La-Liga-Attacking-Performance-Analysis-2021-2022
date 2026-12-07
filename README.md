@@ -50,9 +50,9 @@ The source does not identify the xG provider. There are no shot-level or match-l
 
 Open the [Power BI report](LaLiga_2021-2022_Analysis.pbix) in Power BI Desktop. It has a league overview and a team analysis page, where individual clubs can be compared using their season statistics.
 
-![Original Power BI league overview with team points and attacking indicators](Images/Screenshot%202025-01-27%20181414.png)
+![Original Power BI team analysis page for Rayo Vallecano](Images/Screenshot%202025-01-27%20181232.png)
 
-[View the original team analysis page for Rayo Vallecano](Images/Screenshot%202025-01-27%20181232.png). The screenshots show the original dashboard; the Python figures use the recalculated measures described in the Data section.
+The original report displays the source's per-match fields and ranks. For numerical comparisons, use the recalculated measures in the Python analysis above.
 
 The Python scripts produce the season comparison shown above, the attacking and defensive residuals, and a comparison of expected goal difference and points.
 
