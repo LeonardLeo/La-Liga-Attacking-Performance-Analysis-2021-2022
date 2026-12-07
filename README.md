@@ -71,4 +71,4 @@ The output is saved in `results/`.
 | `expected_goals_residuals.png` | Attacking and defensive differences |
 | `points_and_chance_quality.png` | Expected goal difference, points and possession |
 
-The README figure is a vector version of the season comparison using the same values as the Python chart. The five existing analysis tests passed in [this earlier workflow](https://github.com/LeonardLeo/La-Liga-Attacking-Performance-Analysis-2021-2022/actions/runs/47646956281). Those tests cover the Python calculations, not the Power BI report.
+The [five analysis tests](https://github.com/LeonardLeo/La-Liga-Attacking-Performance-Analysis-2021-2022/actions/runs/47646956281) check the source data and the Python calculations. They do not test the Power BI report.
