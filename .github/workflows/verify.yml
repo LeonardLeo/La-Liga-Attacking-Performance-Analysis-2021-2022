@@ -1,7 +1,7 @@
 name: Verify original data and analysis
 on:
   push:
-    branches: [main, portfolio/season-analysis]
+    branches: [main, 'portfolio/**']
   pull_request:
   workflow_dispatch:
 permissions:
