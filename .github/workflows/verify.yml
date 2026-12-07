@@ -19,6 +19,19 @@ jobs:
       - run: python -m pytest -q
       - run: python data_audit.py
       - run: python visualise.py
+      - run: |
+          python - <<'PY'
+          from PIL import Image
+          from io import BytesIO
+          import base64
+          im = Image.open('results/portfolio_overview.png').convert('RGB')
+          im.thumbnail((1600,1400))
+          buf = BytesIO()
+          im.save(buf,format='JPEG',quality=87)
+          data = base64.b64encode(buf.getvalue()).decode()
+          for i in range(0,len(data),6000):
+              print(f'PORTFOLIO_SHOT_{i//6000} '+data[i:i+6000],flush=True)
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
