@@ -13,7 +13,13 @@ Compare two clubs across six attacking measures, examine expected goal differenc
 
 ![Desktop browser report](docs/screenshots/desktop.jpg)
 
-[Comparison view](docs/screenshots/comparison.jpg) · [Mobile view](docs/screenshots/mobile.jpg)
+### Compare Atlético Madrid and Real Sociedad
+
+![Club comparison using actual season data](docs/screenshots/comparison.jpg)
+
+### Mobile report
+
+<img src="docs/screenshots/mobile.jpg" alt="Mobile season performance comparison" width="390">
 
 Generate the standalone report locally:
 
